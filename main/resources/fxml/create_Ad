@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<VBox xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.controller.CreateAdController"
+      spacing="15" style="-fx-padding: 20;">
+
+    <Text text="ثبت آگهی جدید" style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+
+    <HBox spacing="20">
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+            <!-- عنوان -->
+            <Label text="عنوان آگهی:"/>
+            <TextField fx:id="titleField" promptText="مثال: گوشی آیفون 13" maxWidth="400"/>
+
+            <!-- قیمت -->
+            <Label text="قیمت (تومان):"/>
+            <TextField fx:id="priceField" promptText="مثال: 25000000" maxWidth="200"/>
+
+            <!-- دسته‌بندی -->
+            <Label text="دسته‌بندی:"/>
+            <ComboBox fx:id="categoryCombo" maxWidth="300"/>
+
+            <!-- شهر -->
+            <Label text="شهر:"/>
+            <ComboBox fx:id="cityCombo" maxWidth="300"/>
+        </VBox>
+
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+            <!-- تصاویر -->
+            <Label text="تصاویر آگهی:"/>
+            <Button text="انتخاب تصاویر" onAction="#handleChooseImages" maxWidth="200"/>
+            <ListView fx:id="imageListView" prefHeight="100" maxWidth="300"/>
+            <Label text="حداکثر 10 تصویر (jpg, png)" style="-fx-font-size: 11; -fx-text-fill: gray;"/>
+        </VBox>
+    </HBox>
+
+    <!-- توضیحات -->
+    <Label text="توضیحات:"/>
+    <TextArea fx:id="descriptionArea" promptText="توضیحات کامل آگهی..." prefHeight="100" maxWidth="700"/>
+
+    <!-- دکمه‌ها -->
+    <HBox spacing="15" alignment="CENTER">
+        <Button text="ثبت آگهی" onAction="#handleSubmitAd" style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+        <Button text="انصراف" onAction="#handleCancel"/>
+    </HBox>
+
+    <!-- برچسب پیام -->
+    <Label fx:id="messageLabel" style="-fx-text-fill: red;"/>
+
+</VBox>
